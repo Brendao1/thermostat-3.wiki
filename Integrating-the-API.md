@@ -66,7 +66,7 @@ function updateWeather() {
     <option value="paris">Paris</option>
     <option value="tokyo">Tokyo</option>
   </select>
-
+```
 2. Create a function in interface.js that displays the weather of the chosen city
 ```
   function updateWeatherChosenCity(city) {

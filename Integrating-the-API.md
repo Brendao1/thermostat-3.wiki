@@ -58,6 +58,7 @@ function updateWeather() {
 
 ## Show weather for a chosen city
 1. Create a new section to show the chosen city temperature and create a form to select cities in index.html:
+```
   <h1>Current temperature: <span id="city-temperature"></span></h1>
   <select id="chosen-city">
     <option value="london">London</option>

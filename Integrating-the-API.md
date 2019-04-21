@@ -31,17 +31,20 @@ __proto__: Object
 ## Convert temperature to celsius
 - Add units=metric to the API call and request specifically (data.main.temp)
 
-```$.get('http://api.openweathermap.org/data/2.5/weather?q=London,uk&units=metric&appid=765b7effb4fe3023c06c61344f418207', function(data) {
+```
+$.get('http://api.openweathermap.org/data/2.5/weather?q=London,uk&units=metric&appid=765b7effb4fe3023c06c61344f418207', function(data) {
   console.log(data.main.temp);
-})```
+})
+```
 
 ## Putting the info onto the page
 1. Create the function in interface.js, inside ```$document.ready()```
 ```
-  function updateWeather() {
-  $.get('http://api.openweathermap.org/data/2.5/weather?q=London,uk&units=metric&appid=765b7effb4fe3023c06c61344f418207', function(data) {
-    $('#current-temperature').text(data.name + ": " + data.main.temp + "°C")
-  })
+function updateWeather() {
+   $.get('http://api.openweathermap.org/data/2.5/weather? 
+   q=London,uk&units=metric&appid=765b7effb4fe3023c06c61344f418207', function(data) {
+   $('#current-temperature').text(data.name + ": " + data.main.temp + '\xB0')
+   })
   }
 ```
 
@@ -50,4 +53,41 @@ __proto__: Object
 ```<section>
   <h1>Current temperature: <span id="current-temperature"></span></h1>
 </section>
+```
+
+## Show weather for a chosen city
+1. Create a form in index.html:
+  <h1>Current temperature: <span id="city-temperature"></span></h1>
+  <select id="chosen-city">
+    <option value="london">London</option>
+    <option value="newyork">New York</option>
+    <option value="paris">Paris</option>
+    <option value="tokyo">Tokyo</option>
+  </select>
+
+2. Create a function in interface.js that displays the weather of the chosen city
+```
+  function updateWeatherChosenCity(city) {
+    $.get('http://api.openweathermap.org/data/2.5/weather?q=' + city + '&units=metric' + '&appid=765b7effb4fe3023c06c61344f418207', function(data) {
+    $('#city-temperature').text(data.name + ": " + data.main.temp + '\xB0')
+    })
+  }
+```
+
+3. Update the value of the chosen city, in interface.js
+```
+   $('#chosen-city').change(function() {
+      var city = $('#chosen-city').val()
+      // updateWeatherChosenCity(city)
+      $.get('http://api.openweathermap.org/data/2.5/weather?q=' + city + '&units=metric' + '&appid=765b7effb4fe3023c06c61344f418207', function(data) {
+      $('#city-temperature').text(data.name + ": " + data.main.temp + '\xB0')
+    })
+  })
+```
+4. Call the function for new Thermostat object, in interface.js
+```
+  var thermostat = new Thermostat()
+    updateTemperature()
+    updateWeather()
+    updateWeatherChosenCity($('#chosen-city').val())
 ```

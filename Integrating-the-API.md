@@ -2,9 +2,11 @@
 - Sign up, and request and API key. This will take a couple of hours to activate
 - Load index.html of the Thermostat-3 app
 - in the console, type: 
-```$.get('http://api.openweathermap.org/data/2.5/weather?q=London,uk&appid=<API KEY>', function(data) {
-  console.log(data);
-})```
+```
+$.get('http://api.openweathermap.org/data/2.5/weather?q=London,uk&appid=<API KEY>', function(data) {
+ console.log(data);
+})
+```
 - If the API key isn't yet activated, it will say 'invalid API key', otherwise it will return the following:
 ```
 {readyState: 1, getResponseHeader: ƒ, getAllResponseHeaders: ƒ, setRequestHeader: ƒ, overrideMimeType: ƒ, …}

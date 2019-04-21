@@ -50,13 +50,14 @@ function updateWeather() {
 
 2. Call the function after creating the Thermostat object (in interface.js)
 3. In index.html, create a placeholder where the info will be displayed:
-```<section>
+```
+<section>
   <h1>Current temperature: <span id="current-temperature"></span></h1>
 </section>
 ```
 
 ## Show weather for a chosen city
-1. Create a form in index.html:
+1. Create a new section to show the chosen city temperature and create a form to select cities in index.html:
   <h1>Current temperature: <span id="city-temperature"></span></h1>
   <select id="chosen-city">
     <option value="london">London</option>
